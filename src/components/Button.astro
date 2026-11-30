@@ -6,8 +6,6 @@ interface Props {
   target?: string;
   rel?: string;
   download?: string | boolean;
-  analyticsEvent?: string;
-  analyticsPlacement?: string;
   icon?: string;
   class?: string;
 }
@@ -19,8 +17,6 @@ const {
   target,
   rel,
   download,
-  analyticsEvent,
-  analyticsPlacement,
   class: className,
 } = Astro.props;
 
@@ -33,8 +29,6 @@ const classes = ['btn', `btn--${variant}`, `btn--${size}`, className].filter(Boo
   target={target}
   rel={rel}
   download={download}
-  data-analytics-event={analyticsEvent}
-  data-analytics-placement={analyticsPlacement}
 >
   <slot name="icon" />
   <slot />
