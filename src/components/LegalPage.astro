@@ -1,0 +1,201 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { LEGAL, isLegalConfigured } from '../constants/legal';
+import type { LegalDocument } from '../constants/legal-text';
+import type { Locale } from '../constants/i18n';
+import { localePath, useTranslations } from '../utils/i18n-text';
+
+interface Props {
+  locale: Locale;
+  doc: LegalDocument;
+  path: string;
+}
+
+const { locale, doc, path } = Astro.props;
+const t = useTranslations(locale);
+
+const hasInn = Boolean(LEGAL.ownerInn) && !LEGAL.ownerInn.startsWith('Укажите');
+---
+
+<BaseLayout
+  locale={locale}
+  title={doc.title}
+  description={doc.lead}
+  noindex={!isLegalConfigured}
+  alternatePath={path}
+>
+  <article class="legal container">
+    <p class="eyebrow">{t('legal_eyebrow')}</p>
+    <h1 class="title">{doc.title}</h1>
+    <p class="lead">{doc.lead}</p>
+
+    {!isLegalConfigured && <p class="legal__draft">{t('legal_draft')}</p>}
+
+    {
+      isLegalConfigured && (
+        <dl class="legal__operator">
+          <div>
+            <dt>{t('footer_owner')}</dt>
+            <dd>{LEGAL.ownerName}</dd>
+          </div>
+          <div>
+            <dt>{t('legal_address')}</dt>
+            <dd>{LEGAL.ownerAddress}</dd>
+          </div>
+          <div>
+            <dt>{t('legal_email')}</dt>
+            <dd>{LEGAL.ownerEmail}</dd>
+          </div>
+          {hasInn && (
+            <div>
+              <dt>{t('legal_inn')}</dt>
+              <dd>{LEGAL.ownerInn}</dd>
+            </div>
+          )}
+        </dl>
+      )
+    }
+
+    <div class="legal__body">
+      {
+        doc.sections.map(section => (
+          <section class="legal__section">
+            <h2>{section.title}</h2>
+            {section.paragraphs?.map(paragraph => <p>{paragraph}</p>)}
+            {section.list && (
+              <ul>
+                {section.list.map(item => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))
+      }
+    </div>
+
+    <p class="legal__meta">{t('legal_updated')}: {LEGAL.updatedAt}</p>
+    {
+      LEGAL.ownerEmail && (
+        <p class="legal__meta">
+          {t('legal_contact')}: <a href={`mailto:${LEGAL.ownerEmail}`}>{LEGAL.ownerEmail}</a>
+        </p>
+      )
+    }
+
+    <p class="legal__back-wrap">
+      <a class="legal__back" href={localePath(locale)}>{t('legal_back_home')}</a>
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  .legal {
+    max-width: 900px;
+    padding-block: clamp(120px, 16vh, 180px) var(--section-gap);
+  }
+
+  .legal__draft {
+    margin-top: 20px;
+    padding: 12px 16px;
+    border: 1px solid rgba(255, 204, 74, 0.35);
+    border-radius: var(--radius-m);
+    background: rgba(255, 204, 74, 0.1);
+    color: var(--warning);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .legal__operator {
+    display: grid;
+    gap: 12px 24px;
+    margin-top: 32px;
+    padding: 20px 24px;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-l);
+    background: var(--card-bg);
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+
+  .legal__operator div {
+    min-width: 0;
+  }
+
+  .legal__operator dt {
+    color: var(--text-tertiary);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .legal__operator dd {
+    margin-top: 4px;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .legal__body {
+    margin-top: 36px;
+  }
+
+  .legal__section + .legal__section {
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border-soft);
+  }
+
+  .legal__section h2 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .legal__section p {
+    margin-top: 12px;
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .legal__section ul {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+    padding-left: 20px;
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .legal__section li::marker {
+    color: var(--accent-hover);
+  }
+
+  .legal__meta {
+    margin-top: 16px;
+    color: var(--text-tertiary);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .legal__meta a {
+    color: var(--accent-hover);
+  }
+
+  .legal__back-wrap {
+    margin-top: 32px;
+  }
+
+  .legal__back {
+    color: var(--accent-hover);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .legal__back:hover {
+    color: var(--text);
+  }
+</style>

@@ -10,7 +10,7 @@ import themeStone from '../../assets/screenshots/theme-stone.png';
 import themeTerracotta from '../../assets/screenshots/theme-terracotta.png';
 import { ANDROID_APK_URL, APP_URL } from '../../constants/links';
 import type { Locale } from '../../constants/i18n';
-import { useTranslations } from '../../utils/i18n-text';
+import { localePath, useTranslations } from '../../utils/i18n-text';
 
 interface Props {
   locale: Locale;
@@ -89,6 +89,14 @@ const points = [t('download_point_signup'), t('download_point_ads'), t('download
         ))
       }
     </ul>
+
+    <p class="download__legal" data-reveal style="--reveal-delay: 220ms">{t('download_legal_note')}</p>
+    <p class="download__legal-links" data-reveal style="--reveal-delay: 240ms">
+      {t('download_legal_links_label')}
+      <a href={localePath(locale, '/privacy/')}>{t('download_privacy_link')}</a>
+      <span aria-hidden="true">·</span>
+      <a href={localePath(locale, '/terms/')}>{t('download_terms_link')}</a>
+    </p>
   </div>
 </section>
 
@@ -225,6 +233,38 @@ const points = [t('download_point_signup'), t('download_point_ads'), t('download
 
   .point :global(svg) {
     color: var(--positive);
+  }
+
+  .download__legal {
+    max-width: 720px;
+    margin: 28px auto 0;
+    color: var(--text-tertiary);
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .download__legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 8px;
+    color: var(--text-tertiary);
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .download__legal-links a {
+    color: var(--text-secondary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .download__legal-links a:hover {
+    color: var(--text);
   }
 
   @media (max-width: 900px) {

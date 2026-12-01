@@ -2,6 +2,7 @@
 import Button from './Button.astro';
 import Icon from './Icon.astro';
 import { ANDROID_APK_URL, APP_URL, SUPPORT_BOT_URL } from '../constants/links';
+import { LEGAL, isLegalConfigured } from '../constants/legal';
 import type { Locale } from '../constants/i18n';
 import { localePath, useTranslations } from '../utils/i18n-text';
 
@@ -37,6 +38,11 @@ const languageLinks = [
   { locale: 'en' as Locale, href: localePath('en'), label: 'English', active: locale === 'en' },
   { locale: 'ru' as Locale, href: localePath('ru'), label: 'Русский', active: locale === 'ru' },
 ];
+
+const legalLinks = [
+  { href: localePath(locale, '/privacy/'), label: t('footer_privacy') },
+  { href: localePath(locale, '/terms/'), label: t('footer_terms') },
+];
 ---
 
 <footer class="footer">
@@ -47,6 +53,7 @@ const languageLinks = [
         <span class="footer__wordmark">Lexi</span>
       </div>
       <p class="footer__tagline">{t('footer_tagline')}</p>
+      <p class="footer__data-note">{t('footer_data_note')}</p>
       <Button
         href={SUPPORT_BOT_URL}
         variant="secondary"
@@ -92,12 +99,39 @@ const languageLinks = [
           ))
         }
       </div>
+
+      <div class="footer__col">
+        <h3 class="footer__col-title">{t('footer_legal_title')}</h3>
+        {
+          legalLinks.map(link => (
+            <a class="footer__link" href={link.href}>
+              {link.label}
+            </a>
+          ))
+        }
+      </div>
     </div>
   </div>
 
   <div class="container footer__bottom">
     <span>© {new Date().getFullYear()} Lexi</span>
     <span>{t('footer_note')}</span>
+    {
+      LEGAL.ownerEmail && (
+        <a class="footer__email" href={`mailto:${LEGAL.ownerEmail}`}>
+          {t('legal_email')}: {LEGAL.ownerEmail}
+        </a>
+      )
+    }
+    {
+      isLegalConfigured && (
+        <div class="footer__legal">
+          <span>{t('footer_owner')}: {LEGAL.ownerName}</span>
+          <span>{t('footer_address')}: {LEGAL.ownerAddress}</span>
+          <a href={`mailto:${LEGAL.ownerEmail}`}>{LEGAL.ownerEmail}</a>
+        </div>
+      )
+    }
   </div>
 </footer>
 
@@ -141,6 +175,12 @@ const languageLinks = [
   .footer__tagline {
     color: var(--text-secondary);
     font-size: 15px;
+  }
+
+  .footer__data-note {
+    color: var(--text-tertiary);
+    font-size: 12px;
+    line-height: 1.5;
   }
 
   .footer__brand :global(.footer__support) {
@@ -190,5 +230,34 @@ const languageLinks = [
     margin-top: 56px;
     color: var(--text-tertiary);
     font-size: 13px;
+  }
+
+  .footer__email {
+    flex-basis: 100%;
+    color: var(--text-secondary);
+    font-size: 12px;
+  }
+
+  .footer__email:hover {
+    color: var(--text);
+  }
+
+  .footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    flex-basis: 100%;
+    gap: 6px 18px;
+    margin-top: 8px;
+    color: var(--text-tertiary);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .footer__legal a {
+    color: var(--text-secondary);
+  }
+
+  .footer__legal a:hover {
+    color: var(--text);
   }
 </style>

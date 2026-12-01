@@ -15,9 +15,10 @@ interface Props {
   description?: string;
   noindex?: boolean;
   structuredData?: Record<string, unknown> | null;
+  alternatePath?: string;
 }
 
-const { locale, title, description, noindex = false, structuredData = null } = Astro.props;
+const { locale, title, description, noindex = false, structuredData = null, alternatePath = '/' } = Astro.props;
 
 const t = useTranslations(locale);
 const pageTitle = title ?? t('meta_title');
@@ -101,10 +102,10 @@ const structuredDataJson = structuredData ? JSON.stringify(structuredData).repla
     {
       !noindex &&
         locales.map(loc => (
-          <link rel="alternate" hreflang={hreflangMap[loc]} href={new URL(localePath(loc), site).href} />
+          <link rel="alternate" hreflang={hreflangMap[loc]} href={new URL(localePath(loc, alternatePath), site).href} />
         ))
     }
-    {!noindex && <link rel="alternate" hreflang="x-default" href={new URL('/', site).href} />}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={new URL(localePath('en', alternatePath), site).href} />}
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Lexi" />
