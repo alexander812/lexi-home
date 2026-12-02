@@ -13,8 +13,6 @@ interface Props {
 
 const { locale, doc, path } = Astro.props;
 const t = useTranslations(locale);
-
-const hasInn = Boolean(LEGAL.ownerInn) && !LEGAL.ownerInn.startsWith('Укажите');
 ---
 
 <BaseLayout
@@ -30,31 +28,6 @@ const hasInn = Boolean(LEGAL.ownerInn) && !LEGAL.ownerInn.startsWith('Укажи
     <p class="lead">{doc.lead}</p>
 
     {!isLegalConfigured && <p class="legal__draft">{t('legal_draft')}</p>}
-
-    {
-      isLegalConfigured && (
-        <dl class="legal__operator">
-          <div>
-            <dt>{t('footer_owner')}</dt>
-            <dd>{LEGAL.ownerName}</dd>
-          </div>
-          <div>
-            <dt>{t('legal_address')}</dt>
-            <dd>{LEGAL.ownerAddress}</dd>
-          </div>
-          <div>
-            <dt>{t('legal_email')}</dt>
-            <dd>{LEGAL.ownerEmail}</dd>
-          </div>
-          {hasInn && (
-            <div>
-              <dt>{t('legal_inn')}</dt>
-              <dd>{LEGAL.ownerInn}</dd>
-            </div>
-          )}
-        </dl>
-      )
-    }
 
     <div class="legal__body">
       {
@@ -74,6 +47,13 @@ const hasInn = Boolean(LEGAL.ownerInn) && !LEGAL.ownerInn.startsWith('Укажи
       }
     </div>
 
+    {
+      LEGAL.ownerName && (
+        <p class="legal__meta">
+          {t('footer_owner')}: {LEGAL.ownerName}
+        </p>
+      )
+    }
     <p class="legal__meta">{t('legal_updated')}: {LEGAL.updatedAt}</p>
     {
       LEGAL.ownerEmail && (

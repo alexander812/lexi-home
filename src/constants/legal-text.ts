@@ -27,7 +27,7 @@ export const legalDocuments: Record<Locale, LegalDocuments> = {
           title: '1. Общие положения',
           paragraphs: [
             'Политика описывает, какие данные обрабатываются при использовании сайта lexi.casa и приложения Lexi, для чего они нужны и кому могут передаваться. Она подготовлена с учётом Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных».',
-            'Оператор персональных данных — владелец сайта. Актуальные реквизиты и контакт для обращений публикуются на этой странице. Используя сайт и приложение, вы знакомитесь с этой Политикой. Там, где закон требует согласия, оно запрашивается отдельно.',
+            'Оператор персональных данных — владелец сайта. Контакт для обращений публикуется на этой странице. Используя сайт и приложение, вы знакомитесь с этой Политикой. Там, где закон требует согласия, оно запрашивается отдельно.',
           ],
         },
         {
@@ -43,34 +43,34 @@ export const legalDocuments: Record<Locale, LegalDocuments> = {
           paragraphs: [
             'Приложение не требует создания аккаунта. Курсы, уроки, карточки, настройки и прогресс хранятся на устройстве пользователя. Резервную копию можно экспортировать и импортировать по желанию пользователя.',
             'Для перевода новых слов приложение обращается к стороннему сервису перевода и передаёт ему текст, который нужно перевести. В веб-версии проверка произношения может использовать распознавание речи браузера; в этом случае аудио может обрабатываться поставщиком браузера. В Android-приложении после загрузки модели распознавание работает офлайн.',
-            'В текущей сборке приложения используется аналитика Amplitude (США): идентификатор устройства и события использования. Текст карточек и введённые пользователем фразы в события аналитики не добавляются. Если аналитика в приложении отключена, этот раздел к ней не применяется.',
+            'В приложении может использоваться аналитика для улучшения работы: идентификатор устройства и события использования. Текст карточек и введённые пользователем фразы в события аналитики не добавляются. Если аналитика в приложении отключена, этот раздел к ней не применяется.',
           ],
         },
         {
           title: '4. Цели и правовые основания',
           paragraphs: [
             'Данные обрабатываются, чтобы обеспечить работу сайта и приложения, сохранять прогресс, выполнять перевод и проверку произношения, отвечать на обращения в поддержку и защищать сервис от злоупотреблений.',
-            'Правовые основания: согласие субъекта — для аналитики, перевода, распознавания речи и обращений в поддержку; исполнение договора или законные интересы оператора — для работы сайта, безопасности и технических журналов. Специальные категории данных и биометрию для установления личности Lexi не обрабатывает.',
+            'Правовые основания: согласие субъекта — для аналитики (если она включена), перевода, распознавания речи и обращений в поддержку; исполнение договора или законные интересы оператора — для работы сайта, безопасности и технических журналов. Специальные категории данных и биометрию для установления личности Lexi не обрабатывает.',
           ],
         },
         {
           title: '5. Кому передаются данные',
           paragraphs: [
-            'Данные могут передаваться хостингу сайта, поставщикам перевода и распознавания речи, сервису аналитики, Telegram и поставщикам инфраструктуры — в объёме, необходимом для соответствующей функции.',
-            'Некоторые получатели находятся за пределами Российской Федерации: GitHub Pages и Amplitude — в США; Telegram — в ОАЭ; поставщики перевода могут находиться в США или ЕС. Трансграничная передача осуществляется с соблюдением требований статьи 12 152-ФЗ; там, где требуется, оператор направляет отдельное уведомление в Роскомнадзор.',
+            'Данные могут передаваться хостингу сайта, поставщикам перевода и распознавания речи, Telegram, поставщикам инфраструктуры и — если в приложении включена аналитика — сервису аналитики. Объём данных ограничен тем, что необходимо для соответствующей функции.',
+            'Некоторые получатели находятся за пределами Российской Федерации: GitHub Pages — в США; Telegram — в ОАЭ; поставщики перевода могут находиться в США или ЕС. Если в приложении включена аналитика, страна и получатель указываются в настройках приложения и в этой Политике. Трансграничная передача осуществляется с соблюдением требований статьи 12 152-ФЗ; там, где требуется, оператор направляет отдельное уведомление в Роскомнадзор.',
           ],
         },
         {
           title: '6. Сроки хранения',
           paragraphs: [
             'Данные в приложении хранятся на устройстве до удаления пользователем, сброса данных или удаления приложения. Резервные копии хранятся там, куда их сохранил пользователь.',
-            'Обращения в поддержку хранятся до завершения обращения и разумный срок после него. Технические журналы хостинга хранятся в сроки, установленные хостингом, и используются для безопасности и диагностики. Поставщики перевода и аналитики хранят данные по своим правилам; оператор не хранит тексты перевода на своих серверах.',
+            'Обращения в поддержку хранятся до завершения обращения и разумный срок после него. Технические журналы хостинга хранятся в сроки, установленные хостингом, и используются для безопасности и диагностики. Поставщики перевода, а при включённой аналитике — сервис аналитики, хранят данные по своим правилам; оператор не хранит тексты перевода на своих серверах.',
           ],
         },
         {
           title: '7. Права пользователя',
           paragraphs: [
-            'Вы вправе запросить доступ к своим данным, их уточнение, блокирование или удаление, отозвать согласие и направить жалобу в Роскомнадзор. Для этого используйте контакт, указанный в реквизитах оператора.',
+            'Вы вправе запросить доступ к своим данным, их уточнение, блокирование или удаление, отозвать согласие и направить жалобу в Роскомнадзор. Для этого используйте контакт, указанный на этой странице.',
             'Оператор отвечает на обращения в сроки, установленные 152-ФЗ. После отзыва согласия обработка прекращается, а данные уничтожаются, если нет другого законного основания для их хранения.',
           ],
         },
@@ -176,7 +176,7 @@ export const legalDocuments: Record<Locale, LegalDocuments> = {
           title: '1. General',
           paragraphs: [
             'This policy explains what data is processed when you use the lexi.casa website and the Lexi app, why it is needed and who it may be shared with. It is prepared with regard to Russian Federal Law No. 152-FZ “On Personal Data”.',
-            'The data controller is the owner of the site. Current details and the contact for requests are published on this page. By using the site and the app you acknowledge this policy. Where the law requires consent, it is requested separately.',
+            'The data controller is the owner of the site. The contact for requests is published on this page. By using the site and the app you acknowledge this policy. Where the law requires consent, it is requested separately.',
           ],
         },
         {
@@ -192,34 +192,34 @@ export const legalDocuments: Record<Locale, LegalDocuments> = {
           paragraphs: [
             'The app does not require an account. Courses, lessons, cards, settings and progress are stored on your device. You can export and import a backup at your discretion.',
             'To translate new words the app contacts a third-party translation service and sends the text to be translated. In the web version pronunciation checks may use browser speech recognition; in that case audio may be processed by the browser vendor. In the Android app speech recognition works offline after the model is downloaded.',
-            'The current app build uses Amplitude analytics (USA): a device identifier and usage events. Card text and phrases entered by the user are not added to analytics events. If analytics is disabled in the app, this section does not apply to it.',
+            'The app may use analytics to improve its operation: a device identifier and usage events. Card text and phrases entered by the user are not added to analytics events. If analytics is disabled in the app, this section does not apply to it.',
           ],
         },
         {
           title: '4. Purposes and legal bases',
           paragraphs: [
             'Data is processed to operate the site and app, save progress, provide translation and pronunciation checks, respond to support requests and protect the service from abuse.',
-            'Legal bases: consent — for analytics, translation, speech recognition and support requests; performance of a contract or the controller’s legitimate interests — for site operation, security and technical logs. Lexi does not process special categories of data or biometrics for identification.',
+            'Legal bases: consent — for analytics (if enabled), translation, speech recognition and support requests; performance of a contract or the controller’s legitimate interests — for site operation, security and technical logs. Lexi does not process special categories of data or biometrics for identification.',
           ],
         },
         {
           title: '5. Recipients',
           paragraphs: [
-            'Data may be shared with the site hosting provider, translation and speech recognition providers, the analytics service, Telegram and infrastructure providers — only as needed for the relevant function.',
-            'Some recipients are outside Russia: GitHub Pages and Amplitude are in the USA; Telegram is in the UAE; translation providers may be in the USA or the EU. Cross-border transfer is carried out in compliance with Article 12 of Law No. 152-FZ; where required, the controller files a separate notice with Roskomnadzor.',
+            'Data may be shared with the site hosting provider, translation and speech recognition providers, Telegram, infrastructure providers and — if analytics is enabled in the app — the analytics service. The scope is limited to what is needed for the relevant function.',
+            'Some recipients are outside Russia: GitHub Pages is in the USA; Telegram is in the UAE; translation providers may be in the USA or the EU. If analytics is enabled in the app, the country and recipient are stated in the app settings and in this policy. Cross-border transfer is carried out in compliance with Article 12 of Law No. 152-FZ; where required, the controller files a separate notice with Roskomnadzor.',
           ],
         },
         {
           title: '6. Retention',
           paragraphs: [
             'App data is stored on your device until you delete it, reset the data or uninstall the app. Backups are stored wherever you choose to save them.',
-            'Support requests are kept until the request is resolved and for a reasonable period afterwards. Hosting logs are kept according to the hosting provider’s rules and used for security and diagnostics. Translation and analytics providers retain data under their own policies; the controller does not store translation texts on its servers.',
+            'Support requests are kept until the request is resolved and for a reasonable period afterwards. Hosting logs are kept according to the hosting provider’s rules and used for security and diagnostics. Translation providers, and if analytics is enabled the analytics service, retain data under their own policies; the controller does not store translation texts on its servers.',
           ],
         },
         {
           title: '7. Your rights',
           paragraphs: [
-            'You may request access to your data, correct, block or delete it, withdraw consent and lodge a complaint with Roskomnadzor. Use the contact in the controller’s details.',
+            'You may request access to your data, correct, block or delete it, withdraw consent and lodge a complaint with Roskomnadzor. Use the contact published on this page.',
             'The controller responds within the periods set by Law No. 152-FZ. After consent is withdrawn, processing stops and data is destroyed unless another lawful basis applies.',
           ],
         },

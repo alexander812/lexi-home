@@ -2,7 +2,7 @@
 import Button from './Button.astro';
 import Icon from './Icon.astro';
 import { ANDROID_APK_URL, APP_URL, SUPPORT_BOT_URL } from '../constants/links';
-import { LEGAL, isLegalConfigured } from '../constants/legal';
+import { LEGAL } from '../constants/legal';
 import type { Locale } from '../constants/i18n';
 import { localePath, useTranslations } from '../utils/i18n-text';
 
@@ -117,19 +117,17 @@ const legalLinks = [
     <span>© {new Date().getFullYear()} Lexi</span>
     <span>{t('footer_note')}</span>
     {
+      LEGAL.ownerName && (
+        <span class="footer__owner">
+          {t('footer_owner')}: {LEGAL.ownerName}
+        </span>
+      )
+    }
+    {
       LEGAL.ownerEmail && (
         <a class="footer__email" href={`mailto:${LEGAL.ownerEmail}`}>
           {t('legal_email')}: {LEGAL.ownerEmail}
         </a>
-      )
-    }
-    {
-      isLegalConfigured && (
-        <div class="footer__legal">
-          <span>{t('footer_owner')}: {LEGAL.ownerName}</span>
-          <span>{t('footer_address')}: {LEGAL.ownerAddress}</span>
-          <a href={`mailto:${LEGAL.ownerEmail}`}>{LEGAL.ownerEmail}</a>
-        </div>
       )
     }
   </div>
@@ -232,6 +230,7 @@ const legalLinks = [
     font-size: 13px;
   }
 
+  .footer__owner,
   .footer__email {
     flex-basis: 100%;
     color: var(--text-secondary);

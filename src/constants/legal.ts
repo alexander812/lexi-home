@@ -1,24 +1,17 @@
 /**
- * Реквизиты владельца сайта и приложения.
+ * Контакт владельца сайта и приложения.
  *
- * TODO: заменить значения-заглушки на реальные данные физлица:
- * ФИО, адрес для корреспонденции и email. Публиковать домашний
- * адрес не обязательно — достаточно адреса, по которому можно
- * получить юридически значимую корреспонденцию.
- * Пока хотя бы одно поле не заполнено, юридические страницы
- * собираются с noindex и пометкой «черновик».
+ * Публикуются ФИО и email. Адрес для корреспонденции по решению
+ * владельца не публикуется; формально 149-ФЗ просит также адрес
+ * для юридически значимых сообщений.
  */
 export const LEGAL = {
-  ownerName: '',
-  ownerAddress: '',
+  ownerName: 'Смирнов Александр Сергеевич',
   ownerEmail: 'a-s-smirnoff@yandex.ru',
-  ownerInn: '',
   siteUrl: 'https://lexi.casa',
   appUrl: 'https://app.lexi.casa',
-  updatedAt: '30.11.2026',
+  updatedAt: '01.12.2026',
 };
 
-const isPlaceholder = (value: string): boolean => value.startsWith('Укажите') || value.trim() === '';
-
 export const isLegalConfigured =
-  !isPlaceholder(LEGAL.ownerName) && !isPlaceholder(LEGAL.ownerAddress) && LEGAL.ownerEmail.includes('@');
+  Boolean(LEGAL.ownerName) && LEGAL.ownerEmail.includes('@');

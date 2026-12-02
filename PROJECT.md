@@ -57,12 +57,12 @@ src/
     Section.astro       # секция: слот + заголовок (eyebrow, title, lead) + CTA вниз
     Icon.astro          # набор inline-иконок по имени
     Header.astro        # «плавающая» шапка: лого, навигация, переключатель EN/RU, «Попробовать»
-    Footer.astro        # футер: бренд, ссылки приложения, документы, реквизиты
+    Footer.astro        # футер: бренд, ссылки приложения, документы, контактный email
     LegalPage.astro     # общий каркас страниц политики и условий
     home/               # секции лендинга (Hero, Courses, Tasks, Videos, FAQ, Download)
   constants/faq.ts      # вопросы/ответы для FAQ-секции и FAQPage
   constants/i18n.ts     # локали (en, ru), локаль по умолчанию, hreflang
-  constants/legal.ts    # реквизиты владельца (заполнить перед деплоем)
+  constants/legal.ts    # контактный email владельца (заполнить перед деплоем)
   constants/legal-text.ts # тексты политики и условий (ru/en)
   constants/links.ts    # APP_URL, ANDROID_APK_URL
   i18n/en.json, ru.json # тексты (плоские ключи + ICU-подобные строки без переменных)
@@ -243,4 +243,4 @@ https://lexi.casa/downloads/lexi-android.apk
 - Google Play (когда появится) — третья карточка в секции «Скачать».
 - Английская озвучка видео: ролики базы знаний записаны на русском.
 - Аналитика (если понадобится) — только после consent-менеджмента и проверки 152-ФЗ.
-- Заполнить реквизиты в `src/constants/legal.ts` и снять `noindex` с юридических страниц; проверить тексты у юриста.
+- Проверить контактный email в `src/constants/legal.ts`; тексты политики и условий показать юристу.

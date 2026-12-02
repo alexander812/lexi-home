@@ -123,17 +123,13 @@
   "footer_privacy": "Privacy policy",
   "footer_terms": "Terms of use",
   "footer_owner": "Site owner",
-  "footer_address": "Correspondence address",
 
   "legal_eyebrow": "Legal information",
-  "legal_draft": "Draft: the owner’s details have not been filled in yet.",
+  "legal_draft": "Draft: the contact has not been filled in yet.",
   "legal_updated": "Updated",
   "legal_contact": "Data protection contact",
   "legal_back_home": "Back to home",
-  "legal_not_set": "not set",
-  "legal_address": "Correspondence address",
   "legal_email": "Email",
-  "legal_inn": "Tax ID",
 
   "notfound_title": "Page not found",
   "notfound_text": "The page you are looking for does not exist.",
